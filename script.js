@@ -1,39 +1,33 @@
-const quotes = [
-    {
-        quote: "Success is the sum of small efforts, repeated day in and day out.",
-        author: "Robert Collier"
-    },
-    {
-        quote: "Believe you can and you're halfway there.",
-        author: "Theodore Roosevelt"
-    },
-    {
-        quote: "Dream big and dare to fail.",
-        author: "Norman Vaughan"
-    },
-    {
-        quote: "The future depends on what you do today.",
-        author: "Mahatma Gandhi"
-    },
-    {
-        quote: "Stay hungry. Stay foolish.",
-        author: "Steve Jobs"
-    },
-    {
-        quote: "Every accomplishment starts with the decision to try.",
-        author: "John F. Kennedy"
-    }
-];
-
 const quote = document.getElementById("quote");
 const author = document.getElementById("author");
 const btn = document.getElementById("btn");
 
-btn.addEventListener("click", () => {
+async function getQuote() {
+    try {
+        btn.disabled = true;
+        btn.textContent = "Loading...";
 
-    const random = Math.floor(Math.random() * quotes.length);
+        const response = await fetch("https://dummyjson.com/quotes/random");
 
-    quote.textContent = `"${quotes[random].quote}"`;
-    author.textContent = `— ${quotes[random].author}`;
+        if (!response.ok) {
+            throw new Error("Failed to fetch quote.");
+        }
 
-});
+        const data = await response.json();
+
+        quote.textContent = `"${data.quote}"`;
+        author.textContent = `— ${data.author}`;
+    } catch (error) {
+        quote.textContent = "Something went wrong. Please try again.";
+        author.textContent = "";
+        console.error(error);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "New Quote";
+    }
+}
+
+btn.addEventListener("click", getQuote);
+
+// Load a quote when the page first opens
+getQuote();
