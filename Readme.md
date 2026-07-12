@@ -12,11 +12,12 @@ A simple and beginner-friendly web application built with **HTML**, **CSS**, and
 
 ## ✨ Features
 
-- 🎯 Random quote generation
+- 🎯 Fetches a random quote from an online API
+- 🔄 New quote on every click
 - 📱 Responsive layout
-- 🎨 Clean and modern UI
+- 🎨 Clean Neo-Brutalist UI
 - ⚡ Built with vanilla JavaScript
-- 🚀 Beginner-friendly project
+- 🌐 REST API integration
 
 ---
 
@@ -25,6 +26,8 @@ A simple and beginner-friendly web application built with **HTML**, **CSS**, and
 - HTML5
 - CSS3
 - JavaScript (ES6)
+- Fetch API
+- DummyJSON Quotes API
 
 ---
 
@@ -57,16 +60,14 @@ git clone https://github.com/SanaAslamDev/random-quote-generator.git
 
 ## 📚 Learning Objectives
 
-This project was created to practice:
-
-- HTML structure
-- CSS styling
-- JavaScript DOM manipulation
-- Event handling
-- Random number generation
-- Git & GitHub workflow
-- Branching and Pull Requests
-
+- DOM Manipulation
+- Async/Await
+- Fetch API
+- REST APIs
+- JSON
+- Error Handling
+- Responsive Design
+- Git & GitHub Workflow
 ---
 
 ## 🔮 Future Improvements
